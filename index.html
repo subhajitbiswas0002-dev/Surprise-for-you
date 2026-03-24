@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise For You ❤️</title>
+    <style>
+        body {
+            background-color: #1a0000; /* Dark red/black romantic theme */
+            color: #ffcccc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden; /* Screen ko hilne se rokne ke liye */
+            text-align: center;
+        }
+
+        /* Glowing Button Design */
+        #start-btn {
+            background: linear-gradient(45deg, #ff0066, #ff4d4d);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 0 20px #ff0066;
+            transition: transform 0.3s;
+            font-weight: bold;
+            z-index: 20;
+        }
+        
+        #start-btn:active { transform: scale(0.9); } /* Click karne par chota hoga */
+        
+        #message-container { display: none; padding: 20px; z-index: 10; }
+        
+        h1 { font-size: 28px; color: #ff3366; text-shadow: 0 0 10px #ff3366; margin-bottom: 10px; }
+        p { font-size: 18px; line-height: 1.6; max-width: 350px; margin: 0 auto; min-height: 150px; }
+
+        /* Udte hue hearts ka animation */
+        .heart {
+            position: absolute;
+            color: #ff0033;
+            font-size: 24px;
+            animation: floatUp 4s linear infinite;
+            opacity: 0.8;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <button id="start-btn">💌 Tap to Open Surprise</button>
+
+    <div id="message-container">
+        <h1>Hey My Love ❤️</h1> 
+        <p id="typing-text"></p>
+    </div>
+
+    <script>
+        const btn = document.getElementById("start-btn");
+        const msgContainer = document.getElementById("message-container");
+        const typingText = document.getElementById("typing-text");
+
+        // Yahan Monisa aur baaki changes add kar diye hain
+        const secretMessage = "Meri life mein aane ke liye thank you! Tumhare bina mera har din adhoora hai. Tum hi meri khushi ho aur mera sab kuch ho. I love you so much! \n\nYours forever,\nMonisa 💕";
+
+        // Button click hone par kya hoga
+        btn.addEventListener("click", () => {
+            btn.style.display = "none"; // Button chhup jayega
+            msgContainer.style.display = "block"; // Message dikhega
+            createHearts(); // Hearts udna shuru
+            typeWriter(); // Typing shuru
+        });
+
+        // Typewriter magic
+        let i = 0;
+        function typeWriter() {
+            if (i < secretMessage.length) {
+                if(secretMessage.charAt(i) === '\n') {
+                    typingText.innerHTML += "<br>";
+                } else {
+                    typingText.innerHTML += secretMessage.charAt(i);
+                }
+                i++;
+                setTimeout(typeWriter, 50); // Typing ki speed (50ms)
+            }
+        }
+
+        // Hearts generate karne ka function
+        function createHearts() {
+            setInterval(() => {
+                const heart = document.createElement("div");
+                heart.innerHTML = "❤️";
+                heart.classList.add("heart");
+                heart.style.left = Math.random() * 100 + "vw"; 
+                heart.style.animationDuration = Math.random() * 2 + 3 + "s"; 
+                document.body.appendChild(heart);
+                
+                setTimeout(() => { heart.remove(); }, 5000); 
+            }, 300); 
+        }
+    </script>
+</body>
+</html>
